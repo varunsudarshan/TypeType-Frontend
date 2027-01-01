@@ -4,6 +4,7 @@ import { proxyImage } from "../lib/proxy";
 import { m } from "../paraglide/messages.js";
 import type { TwitchUser } from "../types/twitch";
 import { TwitchAudioOnlyButton } from "./twitch-audio-only-button";
+import { TwitchChatPanelToggle } from "./twitch-chat-panel-toggle";
 import { TwitchFollowButton } from "./twitch-follow-button";
 
 type Props = {
@@ -28,7 +29,10 @@ export function TwitchWatchHeading({
 }: Props) {
   return (
     <div className="flex flex-col gap-2">
-      <h1 className="font-semibold text-fg text-lg leading-snug">{title}</h1>
+      <div className="flex items-start justify-between gap-3">
+        <h1 className="wrap-anywhere font-semibold text-fg text-lg leading-snug">{title}</h1>
+        <TwitchChatPanelToggle />
+      </div>
       <div className="flex flex-wrap items-center gap-3">
         {user.avatarUrl && (
           <img
