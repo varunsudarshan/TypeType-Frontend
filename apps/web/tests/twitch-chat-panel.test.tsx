@@ -13,6 +13,7 @@ test("a new Twitch watch page starts with chat visible and a button to hide it",
 
   expect(html).toContain('aria-controls="twitch-chat-panel"');
   expect(html).toContain('aria-expanded="true"');
+  expect(html).toContain(`<span>${m.twitch_chat()}</span>`);
   expect(html).toContain(m.twitch_chat_hide());
   expect(html).toContain('id="twitch-chat-panel"');
   expect(html).toContain("Messages");
@@ -26,6 +27,7 @@ test("the button still offers to show chat when the panel is hidden", () => {
   );
 
   expect(html).toContain('aria-expanded="false"');
+  expect(html).toContain(`<span>${m.twitch_chat()}</span>`);
   expect(html).toContain(m.twitch_chat_show());
 });
 

@@ -29,10 +29,7 @@ export function TwitchWatchHeading({
 }: Props) {
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-start justify-between gap-3">
-        <h1 className="wrap-anywhere font-semibold text-fg text-lg leading-snug">{title}</h1>
-        <TwitchChatPanelToggle />
-      </div>
+      <h1 className="wrap-anywhere font-semibold text-fg text-lg leading-snug">{title}</h1>
       <div className="flex flex-wrap items-center gap-3">
         {user.avatarUrl && (
           <img
@@ -41,7 +38,7 @@ export function TwitchWatchHeading({
             className="size-9 rounded-full object-cover"
           />
         )}
-        <p className="min-w-0 flex-1 text-fg-muted text-sm">
+        <p className="wrap-anywhere min-w-0 flex-1 basis-24 text-fg-muted text-sm">
           <Link
             to="/twitch/channel/$login"
             params={{ login: user.login }}
@@ -63,7 +60,10 @@ export function TwitchWatchHeading({
         )}
         {audioOnly && <TwitchAudioOnlyButton />}
         {actions}
-        <TwitchFollowButton login={user.login} />
+        <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
+          <TwitchChatPanelToggle />
+          <TwitchFollowButton login={user.login} />
+        </div>
       </div>
       {meta}
     </div>
