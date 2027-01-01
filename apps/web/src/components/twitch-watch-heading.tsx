@@ -4,6 +4,7 @@ import { proxyImage } from "../lib/proxy";
 import { m } from "../paraglide/messages.js";
 import type { TwitchUser } from "../types/twitch";
 import { TwitchAudioOnlyButton } from "./twitch-audio-only-button";
+import { TwitchChatPanelToggle } from "./twitch-chat-panel-toggle";
 import { TwitchFollowButton } from "./twitch-follow-button";
 
 type Props = {
@@ -28,16 +29,16 @@ export function TwitchWatchHeading({
 }: Props) {
   return (
     <div className="flex flex-col gap-2">
-      <h1 className="font-semibold text-fg text-lg leading-snug">{title}</h1>
-      <div className="flex flex-wrap items-center gap-3">
+      <h1 className="wrap-anywhere font-semibold text-fg text-lg leading-snug">{title}</h1>
+      <div className="flex items-center gap-3">
         {user.avatarUrl && (
           <img
             src={proxyImage(user.avatarUrl, "card")}
             alt=""
-            className="size-9 rounded-full object-cover"
+            className="size-9 shrink-0 rounded-full object-cover"
           />
         )}
-        <p className="min-w-0 flex-1 text-fg-muted text-sm">
+        <p className="wrap-anywhere min-w-0 flex-1 text-fg-muted text-sm sm:flex-initial">
           <Link
             to="/twitch/channel/$login"
             params={{ login: user.login }}
@@ -47,6 +48,13 @@ export function TwitchWatchHeading({
           </Link>
           {detail ? ` · ${detail}` : ""}
         </p>
+        <TwitchFollowButton login={user.login} />
+      </div>
+      <div
+        className={`flex flex-wrap items-center gap-1 empty:hidden ${user.avatarUrl ? "pl-9" : ""}`}
+      >
+        {audioOnly && <TwitchAudioOnlyButton />}
+        <TwitchChatPanelToggle />
         {liveLogin && (
           <Link
             to="/twitch/watch"
@@ -57,9 +65,7 @@ export function TwitchWatchHeading({
             {m.twitch_back_to_live()}
           </Link>
         )}
-        {audioOnly && <TwitchAudioOnlyButton />}
         {actions}
-        <TwitchFollowButton login={user.login} />
       </div>
       {meta}
     </div>
